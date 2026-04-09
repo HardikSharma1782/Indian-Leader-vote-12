@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Rating</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@500;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #2a0a3a);
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: #000000;
+            padding: 20px;
+            font-size: 34px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        header img {
+            width: 35px;
+            vertical-align: middle;
+        }
+
+        /* Main title */
+        .site-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 46px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #ffcc00, #ff0066, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+        }
+
+        .question {
+            margin-top: 30px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 100, 100, 0.5);
+        }
+
+        /* Battle container */
+        .battle-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* Team cards */
+        .team {
+            background: rgba(15, 15, 15, 0.85);
+            padding: 28px;
+            border-radius: 25px;
+            width: 240px;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 100, 150, 0.2);
+            cursor: pointer;
+        }
+
+        .team:hover {
+            transform: translateY(-10px) scale(1.08);
+            box-shadow: 0 20px 45px rgba(255, 0, 100, 0.4);
+            border: 1px solid rgba(255, 0, 100, 0.5);
+        }
+
+        /* FIXED: Same image size for both logos */
+        .team img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(255, 0, 100, 0.4);
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* OR box with glow */
+        .or-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            padding: 14px 26px;
+            border-radius: 50px;
+            box-shadow: 0 0 25px rgba(255, 80, 120, 0.8);
+            height: fit-content;
+            align-self: center;
+            animation: glow 2.5s infinite alternate ease-in-out;
+            transform: scale(1.05);
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 15px rgba(255, 80, 120, 0.5);
+            }
+
+            to {
+                box-shadow: 0 0 40px rgba(255, 80, 120, 1);
+            }
+        }
+
+        /* Links */
+        .links {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 26px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.5);
+        }
+
+        .links a:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(255, 65, 108, 0.7);
+        }
+
+        .cta {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #ffa500;
+            font-weight: 600;
+        }
+
+        .cta span {
+            color: #ff0066;
+        }
+
+        .email {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #ccc;
+            text-decoration: underline;
+        }
+
+        /* Popup overlay */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: #0f0f0f;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 0, 100, 0.5),
+                0 0 100px rgba(255, 0, 100, 0.3);
+            border: 1px solid rgba(255, 0, 100, 0.3);
+            animation: popupAnim 0.4s ease-out;
+        }
+
+        .popup-content h2 {
+            color: #ff0066;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .popup-content p {
+            color: #ccc;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .popup-content button {
+            margin-top: 10px;
+            padding: 10px 26px;
+            border: none;
+            border-radius: 24px;
+            background: linear-gradient(45deg, #ff0066, #ffcc00);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 0, 100, 0.5);
+        }
+
+        .popup-content button:hover {
+            box-shadow: 0 8px 30px rgba(255, 0, 100, 0.7);
+        }
+
+        @keyframes popupAnim {
+            from {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000, #330033);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            color: #ff0066;
+            font-weight: bold;
+            letter-spacing: 4px;
+            z-index: 3000;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from {
+                text-shadow: 0 0 20px rgba(255, 0, 100, 0.7);
+            }
+
+            to {
+                text-shadow: 0 0 40px rgba(255, 0, 100, 1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        LOADING
+    </div>
+
+    <header>
+        <span style="color: #ff0066">NUMY</span>
+        <img src="https://e7.pngegg.com/pngimages/324/861/png-clipart-pi-icons-logos-emojis-mathematical-signs-thumbnail.png"
+            alt="Pi logo" />
+    </header>
+
+    <div class="question">
+        Whose ideology is best for India and world? Click to choose!
+    </div>
+
+    <div class="battle-box">
+        <input type="hidden" name="team1" value="RCB" />
+        <input type="hidden" name="team2" value="SRH" />
+
+        <button class="team" onclick="vote('RCB')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Bhagat_Singh_1929.jpg/250px-Bhagat_Singh_1929.jpg">
+            <div class="team-name">Shaheed Bhagat Singh</div>
+        </button>
+
+        <div class="or-box">OR</div>
+
+        <button class="team" onclick="vote('SRH')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/1280px-Mahatma-Gandhi%2C_studio%2C_1931.jpg">
+            <div class="team-name"> Mohandas Karamchand Gandhi.</div>
+        </button>
+    </div>
+
+    <h2>
+        <u><span style="color: #ff0066">Stay Tuned</span></u>
+    </h2>
+
+    <div class="cta">
+        Follow the project, share feedback, and send ideas if you have any on our email:
+        <br />
+        <span>numypie1782@gmail.com</span>
+    </div>
+
+    <div class="links">
+        <a href="/about.html">ABOUT</a>
+        <a href="/feedback.html">FEEDBACK</a>
+        <a href="/contact.html">CONTACT</a>
+        <a href="/idea.html">IDEA</a>
+    </div>
+
+    <script>
+        function vote(team) {
+            fetch("/vote", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ team: team }),
+            })
+                .then((res) => res.json())
+                .then((data) => {
+                    if (data.status == "already_voted") {
+                        document.getElementById("votePopup").style.display = "flex";
+                    }
+                })
+                .catch((err) => {
+                    console.error("Vote error:", err);
+                    alert("Something went wrong. Please try again.");
+                });
+        }
+
+        window.onload = function () {
+            setTimeout(() => {
+                document.getElementById("loader").style.display = "none";
+            }, 1200);
+        };
+    </script>
+
+    <!-- Already voted popup -->
+    <div id="votePopup" class="popup">
+        <div class="popup-content">
+            <h2>⚠️ Already Voted</h2>
+            <p>You have already voted in this battle.</p>
+            <button onclick="document.getElementById('votePopup').style.display = 'none'">OK</button>
+        </div>
+    </div>
+</body>
+
+</html>
